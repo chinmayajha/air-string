@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Air String — Play Strings of Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage-shell">
+    <video id="webcam" playsinline muted autoplay aria-hidden="true"></video>
+    <canvas id="stage"></canvas>
+
+    <!-- Atmospheric Intro Overlay -->
+    <section id="intro-overlay" class="overlay">
+      <div class="intro-card">
+        <p class="eyebrow">Webcam Instrument · MediaPipe Web Worker · Web Audio</p>
+        <h1>Air String</h1>
+        <p class="subtitle">
+          Pinch the air to draw a string of light, then pluck it to play real piano notes.
+        </p>
+
+        <ul class="gesture-list">
+          <li>
+            <span class="badge badge-cyan">3-Finger Pinch (Both Hands)</span>
+            <span>Pinch thumb, index &amp; middle fingers together and pull apart to draw a string. Release to lock it in air.</span>
+          </li>
+          <li>
+            <span class="badge badge-violet">Sweep Any Fingertip</span>
+            <span>Cross a string to pluck it. Faster movement plays louder, brighter notes.</span>
+          </li>
+          <li>
+            <span class="badge badge-rose">Pinch an Endpoint</span>
+            <span>Stretch or shorten a string while it rings to bend its pitch live. Shrink it together to remove.</span>
+          </li>
+        </ul>
+
+        <div class="intro-actions">
+          <button id="btn-start-camera" class="btn-primary" type="button">
+            Enable Camera &amp; Play
+          </button>
+          <button id="btn-start-demo" class="btn-secondary" type="button">
+            Try with Mouse / Touch
+          </button>
+        </div>
+
+        <p id="intro-status" class="intro-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Subtle Floating Bottom Dock (fades out while performing, reveals on hover) -->
+    <nav id="control-dock" class="dock hidden" aria-label="Instrument Controls">
+      <div class="dock-pill">
+        <span id="status-dot" class="status-dot" title="Tracker status"></span>
+        <span id="status-label" class="status-label">Ready</span>
+
+        <span class="dock-sep"></span>
+
+        <button id="btn-preset" class="dock-btn" type="button" title="Load the 8-string layout from the reel (P)">
+          Reel Layout
+        </button>
+        <button id="btn-strum" class="dock-btn" type="button" title="Play a short arpeggio across your strings (Space)">
+          Arpeggio
+        </button>
+        <button id="btn-undo" class="dock-btn" type="button" title="Remove last string (Z)">
+          Undo
+        </button>
+        <button id="btn-clear" class="dock-btn" type="button" title="Clear all strings (C)">
+          Clear
+        </button>
+
+        <span class="dock-sep"></span>
+
+        <button id="btn-camera-toggle" class="dock-btn" type="button" title="Toggle webcam tracking">
+          Camera
+        </button>
+        <button id="btn-mute" class="dock-btn" type="button" title="Mute / Unmute audio (M)">
+          Sound On
+        </button>
+        <button id="btn-settings" class="dock-btn" type="button" aria-expanded="false" title="Settings &amp; Shortcuts">
+          Options
+        </button>
+      </div>
+    </nav>
+
+    <!-- Compact Options Popover -->
+    <aside id="options-panel" class="options-panel hidden" aria-label="Instrument Options">
+      <div class="option-row">
+        <label for="select-instrument">Sound</label>
+        <select id="select-instrument">
+          <option value="piano" selected>Grand Piano (Real Samples)</option>
+          <option value="harp">Acoustic Harp (Plucked)</option>
+          <option value="celesta">Ethereal Glass</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <label for="select-scale">Tuning Scale</label>
+        <select id="select-scale">
+          <option value="chromatic" selected>Chromatic (All Semitones)</option>
+          <option value="eMajor">E Major / C# Minor (Reel)</option>
+          <option value="cMajor">C Major</option>
+          <option value="pentatonic">Pentatonic</option>
+        </select>
+      </div>
+
+      <div class="option-row checkbox-row">
+        <label for="toggle-mirror">Mirror webcam</label>
+        <input id="toggle-mirror" type="checkbox" checked />
+      </div>
+
+      <div class="option-row checkbox-row">
+        <label for="toggle-skeleton">Hand skeleton &amp; telemetry (D)</label>
+        <input id="toggle-skeleton" type="checkbox" />
+      </div>
+
+      <div class="shortcuts-note">
+        <strong>Mouse / Touch:</strong> Drag empty air to draw a string · Sweep cursor across strings to pluck · Drag a glowing endpoint while ringing to bend pitch · Right-click a string to remove.<br />
+        <strong>Keys:</strong> <kbd>P</kbd> Reel preset · <kbd>Space</kbd> Arpeggio · <kbd>Z</kbd> Undo · <kbd>C</kbd> Clear · <kbd>D</kbd> Skeleton · <kbd>M</kbd> Mute · <kbd>F</kbd> Fullscreen
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
